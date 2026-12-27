@@ -1,0 +1,274 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.15in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
+\definecolor{INK}{RGB}{20,58,94}
+\usepackage[colorlinks,linkcolor=INK,citecolor=INK,urlcolor=INK]{hyperref}
+\hypersetup{pdftitle={What survives a growing congruence sieve in an abc search},pdfauthor={Tom Maciejewski}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\e}{\mathrm e}
+\emergencystretch=1.5em
+\title[Congruences in an abc search]{\color{INK}What survives a growing congruence sieve\\in an $abc$ search}
+\author{Tom Maciejewski}
+\date{}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00206v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv.org\enspace
+    \normalfont\normalsize certxiv:2612.00206v1}}}}
+\begin{abstract}
+Consider the test on two radicals used to find high-quality $abc$ triples.
+We count false positives in any primitive residue class modulo a slowly
+growing integer, with the sizes of the two summands restricted to fixed
+proportions of the search height. Even after these restrictions the
+logarithm of the count has the same first two terms as the unrestricted
+candidate count. The argument builds a family with unusually small
+radicals on the two summands and proves that most sums in that family
+have too large a radical to qualify. It gives a limitation of a specific
+enumeration strategy independently of any general $abc$ height estimate.
+\end{abstract}
+\maketitle
+
+\section{Candidates and completions}
+For a positive integer $n$ write $\rad(n)=\prod_{p\mid n}p$. Fix
+$0<\alpha\le1$ and put
+\[
+ \beta=\alpha/3,\qquad L=\log X,\qquad J=\sqrt{L/\log L}.
+\]
+A target triple has $a+b=c\le X$, $\gcd(a,b)=1$ and
+$\rad(abc)<c^\alpha$. The case $\alpha=1/(1+\varepsilon)$ with $\varepsilon>0$ is the
+exceptional set in the $abc$ conjecture. If the three radicals in
+increasing order are $r\le s\le t$, then $rs^2\le rst<c^\alpha$.
+This is the sorted-radical test of the kind used in
+\cite[\S7.3]{Pal}. The selected pair may need a sum or a difference as
+its completion. We study the sum case and count the pairs before the
+radical of that sum is known.
+
+Fix two nonempty open intervals $I_1,I_2$ whose closed product is
+contained in the region $0<x<y$, $x+y<1$. Let $M=M(X)\ge1$ be integral
+with $\log M=o(J)$. Choose residues $x_1,x_2$ modulo $M$ with
+$\gcd(x_1,x_2,M)=1$. For positive integers $u,v$ write $w=u+v$ and
+$r=\min(\rad(u),\rad(v))$, $s=\max(\rad(u),\rad(v))$.
+
+\begin{theorem}\label{main}
+Fix $0<\eta<\beta$. Count pairs satisfying
+\begin{align*}
+ &u/X\in I_1,\quad v/X\in I_2,\quad (u,v)=1,\quad
+        u\equiv x_1,\quad v\equiv x_2\pmod M,\\
+ &rs^2<w^\alpha,\qquad \rad(w)>X^{2\beta-\eta},\qquad
+        \rad(uvw)\ge w^\alpha .
+\end{align*}
+Their number $N$ satisfies
+\begin{equation}\label{as}
+       \log N=2\beta L+\big(4\sqrt{2(1-\beta)}+o(1)\big)J .
+\end{equation}
+The error is uniform in the primitive residue pair for each allowed
+modulus sequence. The same formula holds if we drop the last two
+conditions, or even if we keep just $u,v\le X$ and
+$\rad(u)\rad(v)\le X^{2\beta}$.
+\end{theorem}
+
+The last comparison follows by inclusion, since $(rs)^3\le(rs^2)^2$.
+Equality of the two logarithmic terms does not assert an asymptotic
+ratio of the counts. Robert, Stewart and Tenenbaum~\cite[Proposition~3.4]{RST}
+already give a closely related lower bound for coprime pairs in short
+multiplicative ranges with both radicals small. The point addressed here
+is simultaneous control of a moving residue class, two size windows and
+a failed completion. We give a direct argument to track those restrictions.
+
+This is a counting question about the sieve before completion.
+The finite-support results of \cite{Prior} concern preservation of
+genuine equalities when the allowed prime set grows. Here the
+congruence can hold even though the completed triple fails the
+radical bound. For $\alpha<1$, assuming the rational $abc$
+inequality recorded in \cite{ProjectEleven}, genuine hits eventually
+disappear at this exponent. Indeed, choose $n$ such that
+$\alpha(1+1/(n+1))<1$. The inequality implies
+$c\le C_n\rad(abc)^{1+1/(n+1)}< C_n c^{\alpha(1+1/(n+1))}$
+for a genuine hit, bounding $c$. The proof below requires no
+such inequality, and also treats $\alpha=1$.
+
+\section{The upper bound}
+Put $A=1-\beta$ and $t=\sqrt{2/(AL\log L)}$, $T=1/t$. A pair counted by
+the broadest test has
+\[
+  1\le \frac{X^{2\beta+2At}}
+    {(\rad(u)\rad(v))^{1-t}(uv)^t}.
+\]
+Extend the two sums independently over integers with all prime factors
+at most $X$. The one-variable Euler factor is
+\[
+  1+\frac1{p(1-p^{-t})}
+     =1+\frac1p+b_p,\qquad b_p=\frac1{p(p^t-1)}.
+\]
+We record the estimate
+\begin{equation}\label{euler}
+        \sum_{p\le X}\log(1+1/p+b_p)
+                  \le(1+o(1))\,T/\log T.
+\end{equation}
+Indeed $\sum_{p\le X}1/p=O(\log L)$, and
+$b_p\le T/(p\log p)$. For $p\le T/(\log T)^2$, the logarithms are
+$O(\log T)$ each, so the prime number theorem bounds this part by
+$O(T/(\log T)^2)$. For the remaining $p\le T$ use
+$\log(1+b_p)\le b_p$ and
+\[
+                 \sum_{p>y}\frac1{p\log p}\sim\frac1{\log y},
+\]
+by partial summation from the prime number theorem. Subtracting the
+tails at $T/(\log T)^2$ and $T$ gives $o(1/\log T)$. The tail at $T$
+gives the main upper bound. Thus the logarithm of the count is at most
+$2\beta L+2AtL+(2+o(1))T/\log T$, as claimed. The same product bound
+implies the auxiliary estimate
+\begin{equation}\label{single}
+ \#\{n\le X:\rad(n)\le Y\}\le Y\exp(O(J))\qquad(1\le Y\le X)
+\end{equation}
+by the one-variable weight $X^tY^{1-t}$.
+
+\section{The lower bound}
+\subsection*{Assigning the repeated prime factors}
+Fix $K>1$, $0<h<A/3$ and put $\lambda=1-1/K$. Redefine
+\[
+     t=\sqrt{\frac{2\lambda}{(A-h)L\log L}},\qquad T=1/t .
+\]
+At each prime $T<p\le T^K$ not dividing $M$, choose independently either
+no assignment (weight 1) or a side $i\in\{1,2\}$ and an integer $j\ge1$
+(weight $p^{-1-tj}$). The assigned prime will have exponent $j+1$.
+Normalize by $Z=\prod_p(1+2b_p)$ over this range. Uniformly there,
+$b_p\sim T/(p\log p)$ since $tK\log T=o(1)$. Primes dividing $M$ remove
+at most $O(\log M/(\log T)^2)=o(J)$ from the sum of $b_p$. Hence
+\[
+          \sum_p b_p\sim\lambda T/\log T,\qquad
+          \log Z\sim 2\lambda T/\log T.
+\]
+Let $r_i$ be the product of primes assigned to side $i$, and put
+$F_i=\sum_{p\text{ on }i}j\log p$, so that $r_i\e^{F_i}$ is the
+corresponding integer. Conditional on assignment to side $i$, $j$ has
+a geometric law on the positive integers with parameter $1-p^{-t}$.
+Its contribution $j\log p$ has mean $(1+o(1))T$ and second moment
+$O(T^2)$ uniformly. As the assignment probability is $b_p/(1+2b_p)$,
+\[
+   \mathbb E F_i\sim\lambda T^2/\log T\sim(A-h)L,\qquad
+   \operatorname{Var}(F_i)\ll T^2\sum_p b_p=o(L^2).
+\]
+The expected total number of assigned primes is $O(J)$. By Chebyshev's
+and Markov's inequalities a set of configurations of probability $1-o(1)$
+satisfies
+\[
+  (A-2h)L\le F_i\le(A-h/2)L,\qquad
+  \#\{\text{assigned primes}\}\le J\sqrt{\log L}.
+\]
+Call these configurations good. Uniformly on them $\log r_i=o(L)$
+and the sum of the reciprocals of the assigned primes is $o(1)$.
+
+\subsection*{Placing the two integers}
+Choose distinct primes $\ell_1,\ell_2$ in $(T/2,T]$ not dividing $M$.
+This is possible by the prime number theorem since $\log M=o(J)$.
+Put $D=\lfloor c_0X^\beta/T\rfloor$, with $c_0>0$ fixed sufficiently
+small that $c_0^3<\inf_{I_1\times I_2}(x+y)^\alpha$. Given a good
+configuration let $\ell_i^{b_i}$ be the least nonnegative power at least
+$X/(D\e^{F_i})$. This threshold exceeds one for large $X$.
+Set $U_i=\ell_i^{b_i}r_i\e^{F_i}$. Choose integers $m_i$ in
+\[
+        XI_i/U_i,\qquad
+        Xr_i/D\le U_i<\ell_i Xr_i/D.
+\]
+Each interval lies below $D/r_i$ and has length at least
+$|I_i|D/(\ell_i r_i)=X^{\beta-o(1)}$. The two integers
+$u=U_1m_1$, $v=U_2m_2$ have the required sizes. Their radicals are
+at most $\ell_i r_i m_i\le TD\le c_0X^\beta$, giving the strict
+pair test.
+
+We spell out the counting of $m_i$ to cover even nonunit target
+residues. At $p^a\Vert M$, impose $m_i\equiv x_i U_i^{-1}\pmod{p^a}$,
+lifting to one class modulo $p^{a+1}$ so that $v_p(m_i)\le a$.
+Primitivity precludes a common divisor there. At primes of
+$6\ell_1\ell_2$ outside $M$ impose $m_i\equiv1$. The resulting common
+modulus $B$ divides $6\ell_1\ell_2 M\rad(M)$, so $\log B=o(J)$.
+There are $N_i\gg D/(\ell_i r_i B)$ choices on side $i$ before
+the remaining exclusions.
+
+Outside $B$ require squarefreeness of the $m_i$, coprimality between
+them and avoidance of all assigned primes on both sides. For any such
+prime $p$, the proportion divisible by $p^a$ on side $i$ is at most
+$p^{-a}+1/N_i$ by the Chinese remainder theorem. Thus the three
+square or common-divisor exclusions lose at most
+$3\sum_{n\ge5}n^{-2}+o(1)\le3/4+o(1)$ of all pairs. Indeed the square
+errors total $O(\sqrt D/\min N_i)$ and the common-divisor errors total
+$O(\log D/\min N_i+D/(N_1N_2))$. Avoiding the assigned primes costs
+$o(1)$ by the reciprocal bound. This leaves at least
+\[
+                   \frac{D^2}{r_1r_2}\exp(-o(J))
+\]
+choices uniformly. Different configurations give disjoint pairs. Strip
+the $\ell_i$ powers, then read the prime powers of exponent at least two
+outside $B$ to recover the assignments.
+
+\subsection*{Forcing failure at the sum}
+For a fixed configuration $(U_1,U_2)=1$ and $m_1\le D<U_2$. Thus
+$w=U_1m_1+U_2m_2$ determines $m_1$ modulo $U_2$ and then determines
+$m_2$. By \eqref{single}, at most $X^{2\beta-\eta+o(1)}$ choices have
+$\rad(w)\le X^{2\beta-\eta}$. This is negligible compared to the
+$X^{2\beta-o(1)}$ choices per configuration. Also
+$m_i\gg D/(\ell_i r_i)=X^{\beta-o(1)}$ by the positive lower
+endpoints of $I_i$, and $\rad(m_i)\ge m_i/M=X^{\beta-o(1)}$ by the
+lifted conditions.
+Since $u,v,w$ are pairwise coprime, every remaining pair satisfies
+\[
+          \rad(uvw)\ge X^{4\beta-\eta-o(1)}>X^{3\beta}\ge w^\alpha .
+\]
+These are false positives even with the prescribed residues.
+
+Finally a configuration has probability
+$\exp(-t(F_1+F_2))/(Zr_1r_2)$. Summing over good configurations gives
+\[
+       \log N\ge 2\beta L+\log Z+2t(A-2h)L-o(J).
+\]
+Here $2\log D=2\beta L-o(J)$. After division of the excess over
+$2\beta L$ by $J$, let $h\downarrow0$ and then $K\to\infty$. The
+coefficient tends to $4\sqrt{2A}$. In detail, the contributions
+of $\log Z$ and $2t(A-2h)L$, divided by $J$, tend respectively to
+$2\sqrt{2\lambda(A-h)}$ and $2(A-2h)\sqrt{2\lambda/(A-h)}$.
+This completes the proof.
+
+\section{An example of the restriction}
+Let $a_0=2$, $b_0=6436341$ and $c_0'=6436343$ be Reyssat's triple.
+For $Y=o(J)$ prescribe $u,v$ modulo
+\[
+               M=\prod_{p\le Y}p^{1+v_p(a_0 b_0 c_0')}
+\]
+to agree with $a_0,b_0$. Then $\log M=O(Y+1)$ and the valuations
+of all three terms at every $p\le Y$ agree exactly. The theorem still
+gives \eqref{as} for pairs that fail the quality test. Carrying all
+these local data does not remove the cost of explicitly listing
+surviving pairs. The theorem imposes no lower bound on methods that
+can reason about whole families at once or use other information
+about the sum.
+
+\subsection*{Verification scope}
+The asymptotic estimates have written proofs independent of the
+Lean certificates for the earlier finite searches. They have not
+been formalized or externally refereed.
+
+A finite script illustrates the two-radical test in five primitive
+residue classes at $X=2^{18}$ with an extra cap on the summand
+radicals, and verifies the valuation-preserving modulus through
+the prime five. It does not approximate the asymptotic formula.
+
+\par\smallskip\noindent The \href{https://github.com/tommac/abc-congruence-sieve/tree/fa177d8df12f1950d3f35f33b3418a9bb4b606ff}{verification repository} contains the reproducible checks at commit \texttt{fa177d8df12f}.
+
+\begin{thebibliography}{9}
+\bibitem{Prior} T.~Maciejewski,
+\href{https://certxiv.org/abs/certxiv:2612.00031v3}{Congruence certificates and infinite prime supports for the $S$-unit equation},
+certXiv 2612.00031v3 (2026).
+\bibitem{ProjectEleven} A.~V.~Sutherland,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved}{Project 11, verification record for the rational $abc$ inequality},
+MIT, December 2026.
+\bibitem{Pal} W.~J. Palenstijn, \emph{Radicals in Arithmetic}, Ph.D.
+thesis, Leiden University, 2014, Chapter~7,
+\href{https://hdl.handle.net/1887/25833}{hdl:1887/25833}.
+\bibitem{RST} O.~Robert, C.~L. Stewart and G.~Tenenbaum,
+\emph{A refinement of the $abc$ conjecture}, Bull. Lond. Math. Soc.
+\textbf{46} (2014), 1156--1166,
+\href{https://doi.org/10.1112/blms/bdu069}{doi:10.1112/blms/bdu069}.
+\end{thebibliography}
+\end{document}
